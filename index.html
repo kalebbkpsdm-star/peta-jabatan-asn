@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Jabatan ASN – Bidang Mutasi & Promosi | BKPSDM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0D1B3E;
+  --gold:   #C8963C;
+  --gold2:  #F0C060;
+  --cream:  #F7F4EE;
+  --slate:  #4A5568;
+  --muted:  #718096;
+  --border: #E2DCCF;
+  --white:  #FFFFFF;
+  --green:  #2D6A4F;
+  --red:    #C53030;
+  --blue:   #2B6CB0;
+  --card-shadow: 0 2px 8px rgba(13,27,62,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--gold);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+}
+.logo-emblem {
+  width: 48px;
+  height: 48px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.header-text h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  line-height: 1.3;
+}
+.header-text p {
+  font-size: 11px;
+  color: rgba(255,255,255,.6);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sync-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s;
+}
+.sync-btn:hover { background: rgba(255,255,255,.1); }
+.sync-icon { font-size: 14px; }
+#last-update {
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.nav-tabs-inner {
+  max-width: 1280px;
+  margin: auto;
+  display: flex;
+  padding: 0 24px;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 14px 18px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 28px 24px 60px;
+}
+
+/* ── SUMMARY CARDS ── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.stat-card.green::before { background: var(--green); }
+.stat-card.red::before   { background: var(--red); }
+.stat-card.blue::before  { background: var(--blue); }
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-weight: 600;
+}
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 6px 0 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.stat-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--cream);
+  outline: none;
+  transition: border .2s;
+}
+.search-wrap input:focus { border-color: var(--navy); }
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 15px;
+}
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--cream);
+  color: var(--navy);
+  cursor: pointer;
+  outline: none;
+}
+.filter-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ── PETA JABATAN TABLE ── */
+.table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.table-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.export-btn {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+  cursor: pointer;
+}
+tbody tr:hover { background: #F0EDE5; }
+tbody tr:last-child { border-bottom: none; }
+tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+.kode-jabatan {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-terisi  { background: #C6F6D5; color: #22543D; }
+.badge-kosong  { background: #FED7D7; color: #742A2A; }
+.badge-plt     { background: #FEFCBF; color: #744210; }
+.badge-eselon  { background: #EBF8FF; color: #2C5282; }
+.badge-jf      { background: #FAF5FF; color: #44337A; }
+.pejabat-name  { font-weight: 500; }
+.pejabat-nip   { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+.action-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--navy);
+  font-family: inherit;
+  transition: all .15s;
+}
+.action-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ── LOADING / EMPTY ── */
+.loading-state, .empty-state {
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 14px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,27,62,.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal {
+  background: var(--white);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(12px);
+  transition: transform .2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-head {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+}
+.modal-head h2 { font-size: 16px; font-weight: 700; }
+.modal-head p  { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 0 4px;
+  line-height: 1;
+}
+.modal-body { padding: 20px 24px 24px; }
+.detail-row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-label { color: var(--muted); min-width: 150px; font-weight: 500; }
+.detail-val   { color: var(--navy); flex: 1; }
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin: 20px 0 10px;
+}
+
+/* ── PANEL DOKUMEN ── */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.doc-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: box-shadow .15s;
+  text-decoration: none;
+  color: inherit;
+}
+.doc-card:hover { box-shadow: var(--card-shadow); }
+.doc-icon { font-size: 28px; }
+.doc-name { font-size: 12px; font-weight: 600; word-break: break-word; }
+.doc-meta { font-size: 11px; color: var(--muted); }
+
+/* ── PANEL MUTASI ── */
+.mutasi-list { display: flex; flex-direction: column; gap: 10px; }
+.mutasi-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.mutasi-item.promosi { border-left-color: var(--green); }
+.mutasi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.mutasi-nama { font-weight: 600; font-size: 14px; }
+.mutasi-tgl  { font-size: 11px; color: var(--muted); }
+.mutasi-flow {
+  font-size: 12px;
+  color: var(--slate);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.arrow-right { color: var(--gold); font-weight: 700; }
+.mutasi-sk { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+/* ── PANEL KOSONG ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── NOTIF ── */
+.notif {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 300;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all .3s;
+}
+.notif.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 640px) {
+  main { padding: 16px 12px 40px; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  thead th:nth-child(n+5) { display: none; }
+  tbody td:nth-child(n+5) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <div class="logo-emblem">🏛️</div>
+    <div class="header-text">
+      <h1>Peta Jabatan ASN – Bidang Mutasi & Promosi</h1>
+      <p>Badan Kepegawaian dan Pengembangan Sumber Daya Manusia</p>
+    </div>
+    <div class="header-right">
+      <span id="last-update">Memuat data...</span>
+      <button class="sync-btn" onclick="loadAllData()">
+        <span class="sync-icon">↻</span> Perbarui
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV TABS ── -->
+<div class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('jabatan', this)">📋 Peta Jabatan</button>
+    <button class="tab-btn" onclick="switchTab('mutasi', this)">🔄 Mutasi & Promosi</button>
+    <button class="tab-btn" onclick="switchTab('dokumen', this)">📁 Dokumen Drive</button>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid" id="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Jabatan</div>
+      <div class="stat-value" id="s-total">—</div>
+      <div class="stat-sub">Formasi terdaftar</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Jabatan Terisi</div>
+      <div class="stat-value" id="s-terisi">—</div>
+      <div class="stat-sub">Sudah ada pejabat</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Jabatan Kosong</div>
+      <div class="stat-value" id="s-kosong">—</div>
+      <div class="stat-sub">Belum terisi</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">Mutasi / Tahun</div>
+      <div class="stat-value" id="s-mutasi">—</div>
+      <div class="stat-sub">Tahun berjalan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Pegawai</div>
+      <div class="stat-value" id="s-pegawai">—</div>
+      <div class="stat-sub">ASN aktif terdaftar</div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB: PETA JABATAN ═══ -->
+  <div id="panel-jabatan" class="tab-panel active">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-jabatan"
+               placeholder="Cari nama jabatan, unit kerja, atau pejabat..."
+               oninput="filterJabatan()">
+      </div>
+      <select class="filter-select" id="filter-jenis" onchange="filterJabatan()">
+        <option value="">Semua Jenis</option>
+        <option value="Struktural">Struktural</option>
+        <option value="Jabatan Fungsional">Jabatan Fungsional</option>
+        <option value="Pelaksana">Pelaksana</option>
+      </select>
+      <select class="filter-select" id="filter-status" onchange="filterJabatan()">
+        <option value="">Semua Status</option>
+        <option value="Terisi">Terisi</option>
+        <option value="Kosong">Kosong</option>
+        <option value="PLT">PLT</option>
+      </select>
+      <span class="filter-count" id="filter-count">— jabatan</span>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Daftar Peta Jabatan</div>
+        <button class="export-btn" onclick="exportCSV()">⬇ Ekspor CSV</button>
+      </div>
+      <div id="table-jabatan-wrap">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <div>Mengambil data dari Google Spreadsheet...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB: MUTASI & PROMOSI ═══ -->
+  <div id="panel-mutasi" class="tab-panel">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-mutasi"
+               placeholder="Cari nama pegawai atau nomor SK..."
+               oninput="filterMutasi()">
+      </div>
+      <select class="filter-select" id="filter-mutasi-jenis" onchange="filterMutasi()">
+        <option value="">Semua Jenis</option>
+        <option value="Mutasi">Mutasi</option>
+        <option value="Promosi">Promosi</option>
+        <option value="Demosi">Demosi</option>
+        <option value="Pensiun">Pensiun</option>
+      </select>
+      <span class="filter-count" id="filter-count-mutasi">— riwayat</span>
+    </div>
+    <div class="mutasi-list" id="mutasi-list">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <div>Mengambil riwayat mutasi...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TAB: DOKUMEN DRIVE ═══ -->
+  <div id="panel-dokumen" class="tab-panel">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-dokumen"
+               placeholder="Cari nama dokumen..."
+               oninput="filterDokumen()">
+      </div>
+      <span class="filter-count" id="filter-count-dok">— dokumen</span>
+    </div>
+    <div id="doc-grid" class="doc-grid">
+      <div class="loading-state" style="grid-column:1/-1">
+        <div class="spinner"></div>
+        <div>Mengambil dokumen dari Google Drive...</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── MODAL DETAIL JABATAN ── -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="modal-title">Detail Jabatan</h2>
+        <p id="modal-subtitle">—</p>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ── NOTIFIKASI ── -->
+<div class="notif" id="notif"></div>
+
+<script>
+// ════════════════════════════════════════════
+// KONFIGURASI — GANTI URL INI SETELAH DEPLOY
+// ════════════════════════════════════════════
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVcbxecTCrgbrGZt3AgahAB_tJ7r1pXKs4VTbXetQyo8XhEajwPdJmStbi-jt3OHX1/exec';
+
+// ── STATE ──────────────────────────────────
+let dataJabatan  = [];
+let dataMutasi   = [];
+let dataDokumen  = [];
+let filteredJab  = [];
+let filteredMut  = [];
+let filteredDok  = [];
+
+// ── INIT ───────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  loadAllData();
+});
+
+async function loadAllData() {
+  showNotif('Menyinkronkan data...');
+  await Promise.all([
+    loadSummary(),
+    loadJabatan(),
+    loadMutasi(),
+    loadDokumen()
+  ]);
+  const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('last-update').textContent = 'Diperbarui ' + now;
+  showNotif('Data berhasil diperbarui ✓');
+}
+
+// ── SUMMARY ────────────────────────────────
+async function loadSummary() {
+  try {
+    const res  = await apiFetch('getSummary');
+    const s    = res.summary;
+    document.getElementById('s-total').textContent   = fmt(s.totalJabatan);
+    document.getElementById('s-terisi').textContent  = fmt(s.jabatanTerisi);
+    document.getElementById('s-kosong').textContent  = fmt(s.jabatanKosong);
+    document.getElementById('s-mutasi').textContent  = fmt(s.totalMutasiTahunIni);
+    document.getElementById('s-pegawai').textContent = fmt(s.totalPegawai);
+  } catch (e) {
+    console.error('Summary:', e);
+  }
+}
+
+// ── JABATAN ────────────────────────────────
+async function loadJabatan() {
+  try {
+    const res  = await apiFetch('getJabatan');
+    dataJabatan = res.data || [];
+    filteredJab = [...dataJabatan];
+    renderTable();
+  } catch (e) {
+    document.getElementById('table-jabatan-wrap').innerHTML =
+      '<div class="empty-state">⚠️ Gagal memuat data. Periksa konfigurasi SCRIPT_URL.</div>';
+  }
+}
+
+function renderTable() {
+  const wrap = document.getElementById('table-jabatan-wrap');
+  if (!filteredJab.length) {
+    wrap.innerHTML = '<div class="empty-state">Tidak ada data jabatan yang cocok.</div>';
+    document.getElementById('filter-count').textContent = '0 jabatan';
+    return;
+  }
+  document.getElementById('filter-count').textContent = filteredJab.length + ' jabatan';
+
+  const rows = filteredJab.map((j, i) => `
+    <tr onclick="openModal(${i})">
+      <td><span class="kode-jabatan">${esc(j.kodeJabatan || j.no || i+1)}</span></td>
+      <td>
+        <div style="font-weight:500">${esc(j.namaJabatan || '—')}</div>
+        <div style="font-size:11px;color:var(--muted)">${esc(j.unitKerja || '')}</div>
+      </td>
+      <td>${jenisLabel(j.jenisJabatan)}</td>
+      <td>${statusLabel(j.statusPengisian)}</td>
+      <td>
+        <div class="pejabat-name">${esc(j.namaPejabat || '—')}</div>
+        <div class="pejabat-nip">${esc(j.nipPejabat || '')}</div>
+      </td>
+      <td><span class="badge badge-eselon">${esc(j.eselon || j.kelasJabatan || '—')}</span></td>
+      <td><button class="action-btn" onclick="openModal(${i});event.stopPropagation()">Detail</button></td>
+    </tr>`).join('');
+
+  wrap.innerHTML = `
+    <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Jabatan / Unit</th>
+          <th>Jenis</th>
+          <th>Status</th>
+          <th>Pejabat</th>
+          <th>Eselon/Kelas</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>`;
+}
+
+function filterJabatan() {
+  const q  = document.getElementById('search-jabatan').value.toLowerCase();
+  const j  = document.getElementById('filter-jenis').value.toLowerCase();
+  const st = document.getElementById('filter-status').value.toLowerCase();
+
+  filteredJab = dataJabatan.filter(d => {
+    const haystack = [d.namaJabatan, d.unitKerja, d.namaPejabat, d.bidang].join(' ').toLowerCase();
+    const matchQ  = !q  || haystack.includes(q);
+    const matchJ  = !j  || (d.jenisJabatan || '').toLowerCase().includes(j);
+    const matchSt = !st || (d.statusPengisian || '').toLowerCase().includes(st);
+    return matchQ && matchJ && matchSt;
+  });
+  renderTable();
+}
+
+// ── MODAL ──────────────────────────────────
+function openModal(idx) {
+  const j = filteredJab[idx];
+  if (!j) return;
+
+  document.getElementById('modal-title').textContent    = j.namaJabatan || 'Detail Jabatan';
+  document.getElementById('modal-subtitle').textContent = j.unitKerja   || '';
+
+  const fields = [
+    ['Kode Jabatan',     j.kodeJabatan],
+    ['Nama Jabatan',     j.namaJabatan],
+    ['Jenis Jabatan',    j.jenisJabatan],
+    ['Eselon / Kelas',   j.eselon || j.kelasJabatan],
+    ['Unit Kerja',       j.unitKerja],
+    ['Sub Unit',         j.subUnit],
+    ['Bidang',           j.bidang],
+    ['Formasi',          j.formasi],
+    ['Status Pengisian', j.statusPengisian],
+    ['NIP Pejabat',      j.nipPejabat],
+    ['Nama Pejabat',     j.namaPejabat],
+    ['Golongan',         j.golongan],
+    ['Catatan',          j.catatan],
+  ];
+
+  const html = fields.map(([label, val]) => val ? `
+    <div class="detail-row">
+      <span class="detail-label">${label}</span>
+      <span class="detail-val">${esc(String(val))}</span>
+    </div>` : '').join('');
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+// ── MUTASI ─────────────────────────────────
+async function loadMutasi() {
+  try {
+    const res  = await apiFetch('getMutasi');
+    dataMutasi  = res.data || [];
+    filteredMut = [...dataMutasi];
+    renderMutasi();
+  } catch (e) {
+    document.getElementById('mutasi-list').innerHTML =
+      '<div class="empty-state">⚠️ Gagal memuat riwayat mutasi.</div>';
+  }
+}
+
+function renderMutasi() {
+  const wrap = document.getElementById('mutasi-list');
+  document.getElementById('filter-count-mutasi').textContent = filteredMut.length + ' riwayat';
+
+  if (!filteredMut.length) {
+    wrap.innerHTML = '<div class="empty-state">Tidak ada riwayat mutasi/promosi.</div>';
+    return;
+  }
+
+  wrap.innerHTML = filteredMut.map(m => {
+    const isPromosi = (m.jenisPergerakan || '').toLowerCase().includes('promosi');
+    const tgl = m.tanggalSk ? new Date(m.tanggalSk).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+    return `
+      <div class="mutasi-item ${isPromosi ? 'promosi' : ''}">
+        <div class="mutasi-header">
+          <div>
+            <div class="mutasi-nama">${esc(m.nama || m.namaPegawai || '—')}</div>
+            <div style="font-size:11px;color:var(--muted);font-family:monospace">${esc(m.nip || '')}</div>
+          </div>
+          <span class="badge ${isPromosi ? 'badge-terisi' : 'badge-eselon'}">${esc(m.jenisPergerakan || 'Mutasi')}</span>
+        </div>
+        <div class="mutasi-flow">
+          <span>${esc(m.jabatanLama || '—')}</span>
+          <span class="arrow-right">→</span>
+          <span style="font-weight:500">${esc(m.jabatanBaru || '—')}</span>
+        </div>
+        ${(m.unitKerjaLama || m.unitKerjaBaru) ? `
+        <div class="mutasi-flow" style="margin-top:4px;color:var(--muted)">
+          <span>${esc(m.unitKerjaLama || '')}</span>
+          <span class="arrow-right">→</span>
+          <span>${esc(m.unitKerjaBaru || '')}</span>
+        </div>` : ''}
+        <div class="mutasi-sk">SK: ${esc(m.nomorSk || '—')} · ${tgl}</div>
+      </div>`;
+  }).join('');
+}
+
+function filterMutasi() {
+  const q = document.getElementById('search-mutasi').value.toLowerCase();
+  const j = document.getElementById('filter-mutasi-jenis').value.toLowerCase();
+
+  filteredMut = dataMutasi.filter(m => {
+    const h = [m.nama, m.nip, m.jabatanLama, m.jabatanBaru, m.nomorSk].join(' ').toLowerCase();
+    return (!q || h.includes(q)) && (!j || (m.jenisPergerakan || '').toLowerCase().includes(j));
+  });
+  renderMutasi();
+}
+
+// ── DOKUMEN DRIVE ──────────────────────────
+async function loadDokumen() {
+  try {
+    const res  = await apiFetch('getDokumen');
+    dataDokumen = res.dokumen || [];
+    filteredDok = [...dataDokumen];
+    renderDokumen();
+  } catch (e) {
+    document.getElementById('doc-grid').innerHTML =
+      '<div class="empty-state" style="grid-column:1/-1">⚠️ Gagal memuat dokumen Drive.</div>';
+  }
+}
+
+function renderDokumen() {
+  const wrap = document.getElementById('doc-grid');
+  document.getElementById('filter-count-dok').textContent = filteredDok.length + ' dokumen';
+
+  if (!filteredDok.length) {
+    wrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Tidak ada dokumen ditemukan.</div>';
+    return;
+  }
+
+  wrap.innerHTML = filteredDok.map(d => `
+    <a class="doc-card" href="${esc(d.url)}" target="_blank" rel="noopener">
+      <div class="doc-icon">${mimeIcon(d.mimeType)}</div>
+      <div class="doc-nama">${esc(d.nama)}</div>
+      <div class="doc-meta">${formatBytes(d.ukuran)} · ${new Date(d.tanggalBuat).toLocaleDateString('id-ID')}</div>
+    </a>`).join('');
+}
+
+function filterDokumen() {
+  const q = document.getElementById('search-dokumen').value.toLowerCase();
+  filteredDok = dataDokumen.filter(d => d.nama.toLowerCase().includes(q));
+  renderDokumen();
+}
+
+// ── EKSPOR CSV ─────────────────────────────
+function exportCSV() {
+  if (!filteredJab.length) return;
+  const keys = Object.keys(filteredJab[0]);
+  const csv  = [
+    keys.join(','),
+    ...filteredJab.map(row =>
+      keys.map(k => '"' + String(row[k] ?? '').replace(/"/g, '""') + '"').join(','))
+  ].join('\n');
+
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv);
+  a.download = 'Peta_Jabatan_ASN_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+  showNotif('File CSV berhasil diunduh');
+}
+
+// ── TABS ───────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── API FETCH ──────────────────────────────
+async function apiFetch(action, params = {}) {
+  const url = new URL(SCRIPT_URL);
+  url.searchParams.set('action', action);
+  Object.entries(params).forEach(([k,v]) => url.searchParams.set(k, v));
+
+  const res  = await fetch(url.toString());
+  const json = await res.json();
+  if (json.error) throw new Error(json.error);
+  return json;
+}
+
+// ── HELPERS ────────────────────────────────
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function fmt(n) { return Number(n || 0).toLocaleString('id-ID'); }
+
+function formatBytes(b) {
+  if (!b) return '—';
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+  return (b/1048576).toFixed(1) + ' MB';
+}
+
+function statusLabel(s) {
+  const v = (s || '').toLowerCase();
+  if (v === 'terisi')  return '<span class="badge badge-terisi">Terisi</span>';
+  if (v === 'plt')     return '<span class="badge badge-plt">PLT</span>';
+  return '<span class="badge badge-kosong">Kosong</span>';
+}
+
+function jenisLabel(j) {
+  const v = (j || '').toLowerCase();
+  if (v.includes('fungsional')) return '<span class="badge badge-jf">JF</span>';
+  if (v.includes('struktural')) return '<span class="badge badge-eselon">Struktural</span>';
+  return '<span class="badge" style="background:#EEE;color:#555">' + esc(j || '—') + '</span>';
+}
+
+function mimeIcon(mime) {
+  const m = mime || '';
+  if (m.includes('pdf'))         return '📄';
+  if (m.includes('spreadsheet')) return '📊';
+  if (m.includes('presentation'))return '📑';
+  if (m.includes('document'))    return '📝';
+  if (m.includes('image'))       return '🖼️';
+  if (m.includes('zip') || m.includes('compressed')) return '🗜️';
+  return '📁';
+}
+
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
